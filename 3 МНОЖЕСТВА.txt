@@ -1,0 +1,111 @@
+#1
+print(len(set(map(int, input().split()))))
+#2
+print(len(set(map(int, input().split())) & set(map(int, input().split()))))
+
+#3
+print(*sorted(set(map(int, input().split())) & set(map(int, input().split()))))
+
+#4
+numbers = list(map(int, input().split()))
+seen = set()
+
+for num in numbers:
+    print("NO" if num not in seen else "YES")
+    seen.add(num)
+
+#5
+n = int(input())
+unique_words = set()
+
+for _ in range(n):
+    unique_words.update(input().split())
+
+print(len(unique_words))
+
+
+
+#6
+from collections import Counter
+
+# Считываем данные
+n = int(input())
+surnames = [input().strip() for _ in range(n)]
+
+# Подсчитываем количество каждой фамилии
+count = Counter(surnames)
+
+# Суммируем количество людей с фамилиями, которые встречаются больше одного раза
+result = sum(c for c in count.values() if c > 1)
+
+print(result)
+
+
+#7
+text = input().split()
+word_count = {}
+
+for word in text:
+    print(word_count.get(word, 0))
+    word_count[word] = word_count.get(word, 0) + 1
+
+
+#8
+
+n = int(input())
+synonyms = {}
+
+for _ in range(n):
+    word1, word2 = input().split()
+    synonyms[word1] = word2
+
+target_word = input().strip()
+
+# Ищем синоним
+if target_word in synonyms:
+    print(synonyms[target_word])
+else:
+    # Ищем слово как значение словаря
+    for word, synonym in synonyms.items():
+        if synonym == target_word:
+            print(word)
+            break
+
+
+#9 
+
+n = int(input())
+votes = {}
+
+for _ in range(n):
+    name, num = input().split()
+    votes[name] = votes.get(name, 0) + int(num)
+
+for name in sorted(votes):
+    print(name, votes[name])
+
+
+#10
+
+n = int(input())
+perms = {}
+
+for _ in range(n):
+    name, *ops = input().split()
+    perms[name] = set(ops)
+
+m = int(input())
+op_map = {'запись': 'W', 'чтение': 'R', 'запуск': 'X'}
+
+for _ in range(m):
+    op, file = input().split()
+    if file in perms and op_map[op] in perms[file]:
+        print("OK")
+    else:
+        print("Access denied")
+
+
+
+
+
+
